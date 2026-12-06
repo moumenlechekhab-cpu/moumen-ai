@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="مؤمن AI مساعد ذكاء اصطناعي مجاني بالعربية: دردشة، صوت، تحليل صور. على الويب والهاتف وويندوز.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>مؤمن AI — مساعدك الذكي</title>
+<style>
+:root{--bg:#0f172a;--panel:#111c33;--panel2:#1a2744;--text:#e8eefc;--muted:#9aaacc;--accent:#5b8cff;--accent2:#8b5cf6;--border:#27375f}
+@media(prefers-color-scheme:light){:root{--bg:#f4f6fb;--panel:#fff;--panel2:#eef1f8;--text:#18213a;--muted:#667394;--border:#d9e0ef}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:env(safe-area-inset-top,0) 16px calc(24px + env(safe-area-inset-bottom,0))}
+.wrap{max-width:900px;margin:0 auto}
+.hero{text-align:center;padding:48px 0 28px}
+.logo{width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:42px;color:#fff;margin:0 auto 18px;box-shadow:0 10px 40px #5b8cff44}
+h1{font-size:34px;margin-bottom:10px}
+.hero p{color:var(--muted);font-size:17px;line-height:1.9;max-width:560px;margin:0 auto}
+.feat{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.feat span{background:var(--panel2);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:13.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card.hl{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.ico{font-size:34px}
+.card h2{font-size:19px}
+.card p{color:var(--muted);font-size:14.5px;line-height:1.8;flex:1}
+.btn{display:block;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));padding:12px;border-radius:12px;font-weight:600;font-size:15.5px;border:none;cursor:pointer;font-family:inherit;width:100%}
+.btn.alt{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.how{display:none;background:var(--panel2);border-radius:12px;padding:12px;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.how.show{display:block}
+.how b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:36px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo">✦</div>
+    <h1>مؤمن AI</h1>
+    <p>مساعدك الذكي بالعربية: تحدّث معه كتابةً أو بصوتك، وأرسل له صورة ليحلّلها. مجاني وبدون أي إعدادات.</p>
+    <div class="feat"><span>💬 دردشة ذكية</span><span>🎧 محادثة صوتية</span><span>🖼 تحليل الصور</span><span>🎓 أوضاع: مدرّس، مبرمج، مترجم</span></div>
+  </div>
+
+  <div class="cards">
+    <div class="card" id="cWeb">
+      <div class="ico">🌐</div>
+      <h2>على الويب</h2>
+      <p>افتحه الآن في متصفحك مباشرة، بدون تحميل أو تسجيل.</p>
+      <a class="btn" href="app.html">ابدأ الآن</a>
+    </div>
+
+    <div class="card" id="cPhone">
+      <div class="ico">📱</div>
+      <h2>على الهاتف</h2>
+      <p>ثبّته كتطبيق على شاشة هاتفك بأيقونته الخاصة، دون متجر تطبيقات.</p>
+      <button class="btn" id="inst">تثبيت على الهاتف</button>
+      <div class="how" id="how"></div>
+    </div>
+
+    <div class="card" id="cWin">
+      <div class="ico">💻</div>
+      <h2>لويندوز</h2>
+      <p>برنامج لسطح المكتب (MoumenAI.exe) يعمل بنقرتين، دون تثبيت.</p>
+      <a class="btn alt" href="moumen-ai-windows.zip" download>تحميل لويندوز</a>
+      <div class="how show">بعد التحميل: اضغط بزر الفأرة الأيمن على الملف واختر <b>استخراج الكل</b>، ثم شغّل <b>MoumenAI.exe</b> من داخل المجلد. إن ظهرت رسالة SmartScreen فاضغط <b>مزيد من المعلومات</b> ثم <b>تشغيل على أي حال</b>.</div>
+    </div>
+  </div>
+
+  <footer>صُنع بحب بواسطة عبد المؤمن ✦<br>محادثات من يسجّل الدخول تُحفظ في حسابه، وتُعالَج الردود عبر Google Gemini.</footer>
+</div>
+<script>
+const ua=navigator.userAgent,isiOS=/iPhone|iPad|iPod/i.test(ua),isAnd=/Android/i.test(ua),isWin=/Windows/i.test(ua);
+const how=document.getElementById('how'),btn=document.getElementById('inst');
+let dp=null;
+(isAnd||isiOS?document.getElementById('cPhone'):isWin?document.getElementById('cWin'):document.getElementById('cWeb')).classList.add('hl');
+function show(h){how.innerHTML=h;how.classList.add('show')}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+btn.onclick=async()=>{
+  if(dp){dp.prompt();dp=null;return}
+  if(isiOS)show('في <b>Safari</b>: اضغط زر المشاركة (المربع والسهم) ثم اختر <b>إضافة إلى الشاشة الرئيسية</b>.');
+  else if(isAnd)show('في <b>Chrome</b>: اضغط القائمة ⋮ في الأعلى ثم اختر <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.');
+  else show('افتح هذا الموقع من هاتفك وسيظهر لك خيار التثبيت. أو في Chrome على الحاسوب: اضغط أيقونة التثبيت في شريط العنوان.');
+};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
