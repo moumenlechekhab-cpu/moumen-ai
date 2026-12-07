@@ -7,7 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>مؤمن AI</title>
+<title>مؤمن AI — الدردشة الذكية بالعربية</title>
+<meta name="description" content="ابدأ الدردشة مع مؤمن AI: مساعد ذكاء اصطناعي مجاني بالعربية، مع محادثة صوتية وتحليل صور.">
+<link rel="canonical" href="https://moumenlechekhab-cpu.github.io/moumen-ai/app.html">
 <style>
 :root{--bg:#0f172a;--panel:#111c33;--panel2:#1a2744;--text:#e8eefc;--muted:#8fa0c4;--accent:#5b8cff;--accent2:#8b5cf6;--user:#2447b8;--usertext:#fff;--bot:#18233f;--border:#27375f;--code:#0b1226}
 [data-theme=light]{--bg:#f4f6fb;--panel:#ffffff;--panel2:#eef1f8;--text:#18213a;--muted:#667394;--user:#dbe6ff;--usertext:#18213a;--bot:#ffffff;--border:#d9e0ef;--code:#f0f3fa}
@@ -44,7 +46,7 @@ header h1{font-size:16px;flex:1;overflow:hidden;text-overflow:ellipsis;white-spa
 .bot .bubble{background:var(--bot);border:1px solid var(--border);border-bottom-left-radius:4px}
 .bubble p{margin:6px 0}.bubble ul,.bubble ol{margin:6px 22px}
 .bubble code{background:var(--code);padding:2px 6px;border-radius:5px;font-family:Consolas,monospace;font-size:13.5px;direction:ltr;unicode-bidi:embed}
-.bubble pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px;margin:8px 0;overflow-x:auto;direction:ltr;text-align:left;position:relative}
+.bubble pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:34px 12px 12px;margin:8px 0;overflow-x:auto;direction:ltr;text-align:left;position:relative}
 .bubble pre code{background:none;padding:0}
 .copy{position:absolute;top:6px;left:6px;background:var(--panel2);font-size:12px;padding:3px 8px;border-radius:6px}
 .bubble h3,.bubble h4{margin:10px 0 4px}
@@ -100,8 +102,10 @@ textarea#inp:focus{border-color:var(--accent)}
  #side{position:fixed;right:0;top:0;bottom:0;z-index:40;transform:translateX(100%);box-shadow:0 0 30px #000a}
  #side.open{transform:none}
  #menu{display:block}
- .ib{width:38px;height:38px;font-size:16px}
- #mode{max-width:105px}
+ .ib{width:35px;height:35px;font-size:15px}
+ #box{gap:4px}
+ #send{width:40px;height:40px;font-size:17px}
+ #mode{max-width:128px;padding:7px 4px}
 }
 </style>
 </head>
@@ -129,7 +133,7 @@ textarea#inp:focus{border-color:var(--accent)}
     <div id="box">
       <button class="ib" id="imgBtn" title="وضع رسم الصور">🎨</button>
       <button class="ib" id="attBtn" title="إرفاق صورة لتحليلها">📎</button>
-      <textarea id="inp" rows="1" placeholder="اكتب رسالتك هنا..."></textarea>
+      <textarea id="inp" rows="1" placeholder="اكتب رسالتك..."></textarea>
       <button class="ib" id="micBtn" title="إملاء صوتي">🎤</button>
       <button class="ib" id="voiceBtn" title="محادثة صوتية">🎧</button>
       <button id="send" title="إرسال">➤</button>
@@ -509,7 +513,7 @@ $('authCancel').onclick=()=>$('authModal').classList.remove('open');
 $('doLogin').onclick=()=>doAuth('login');$('doReg').onclick=()=>doAuth('register');
 $('newChat').onclick=newChat;$('send').onclick=send;
 $('menu').onclick=()=>$('side').classList.toggle('open');
-$('imgBtn').onclick=()=>{imgMode=!imgMode;$('imgBtn').classList.toggle('on',imgMode);$('inp').placeholder=imgMode?'صف الصورة التي تريد رسمها...':'اكتب رسالتك هنا...';toast(imgMode?'وضع رسم الصور مفعّل':'عدت للدردشة العادية')};
+$('imgBtn').onclick=()=>{imgMode=!imgMode;$('imgBtn').classList.toggle('on',imgMode);$('inp').placeholder=imgMode?'صف الصورة التي تريد رسمها...':'اكتب رسالتك...';toast(imgMode?'وضع رسم الصور مفعّل':'عدت للدردشة العادية')};
 $('attBtn').onclick=()=>$('file').click();
 $('file').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 $('micBtn').onclick=()=>{if(dictating){try{rec.stop()}catch{}return}if(voice.on)return;dictating=true;stopSpeak();listen();updMic()};
