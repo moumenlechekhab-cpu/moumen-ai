@@ -434,7 +434,7 @@ transLoading:'Traduciendo la app…',transFail:'No se pudo traducir la app. Se m
 /* ================= الإعدادات العامة ================= */
 const $=id=>document.getElementById(id);
 const PROXY_URL='https://moumen-ai.moumenlechekhab.workers.dev';
-const GOOGLE_CLIENT_ID=''; // ضع هنا معرّف عميل Google بعد إنشائه (انظر الشرح)
+const GOOGLE_CLIENT_ID='880114024571-4qd4527ts7pr8ts8famou3st9ff00h5j.apps.googleusercontent.com'; // معرّف عميل Google (ليس سرّاً)
 const S={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const BASE="أنت «مؤمن AI»، مساعد ذكاء اصطناعي ودود صنعه عبد المؤمن. تجيب بلغة المستخدم بوضوح، وتستخدم أمثلة وأكواداً عند الحاجة. إذا أرسل المستخدم صورة فحلّلها بدقة.";
 const MODE_KEYS=['general','teacher','coder','translator','writer','friend'];
