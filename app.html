@@ -176,6 +176,15 @@ body.inc header{background:color-mix(in srgb,#1a1235 72%,var(--bg))}
 .verr{color:#ffb4b4!important}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 #vo.nometer.listening .orb{animation:breathe 2.2s ease-in-out infinite}
+#chips{max-width:800px;margin:0 auto 8px;display:flex;gap:8px}
+.chip2{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:12.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--border);transition:all .15s}
+.chip2:hover{color:var(--text)}
+.chip2.on{color:#fff;background:var(--grad);border-color:transparent}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center;font-size:12.5px;color:var(--muted)}
+.srcs>span{display:inline-flex;align-items:center;gap:5px}
+.srcs a{background:var(--panel2);border:1px solid var(--border);padding:4px 10px;border-radius:20px;color:var(--text);text-decoration:none;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srcs a:hover{border-color:var(--accent)}
+iframe.sugg{border:0;width:100%;height:50px;margin-top:8px;color-scheme:light dark;background:transparent}
 @media(max-width:820px){
  #side{position:fixed;inset-block:0;inset-inline-start:0;box-shadow:var(--shadow)}
  [dir=rtl] #side{transform:translateX(100%)}
@@ -223,6 +232,7 @@ body.inc header{background:color-mix(in srgb,#1a1235 72%,var(--bg))}
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M12 3v1M6 18h12" /></symbol>
 <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
 <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/><path d="M9 10h.01M15 10h.01" stroke-width="2.6"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
 </svg>
@@ -251,6 +261,7 @@ body.inc header{background:color-mix(in srgb,#1a1235 72%,var(--bg))}
     <div id="incBar"><svg class="i sm"><use href="#i-ghost"/></svg><span data-i="incBar"></span></div>
     <div id="msgs"></div>
     <div id="bar">
+      <div id="chips"><button class="chip2" id="srchBtn"><svg class="i sm"><use href="#i-search"/></svg><span data-i="searchWeb"></span></button></div>
       <div id="prev"></div>
       <div class="composer">
         <button class="ib" id="attBtn" data-i-title="attach"><svg class="i"><use href="#i-clip"/></svg></button>
@@ -345,7 +356,7 @@ const LANGS=[
 {c:'uz',n:'Oʻzbekcha',e:'Uzbek',s:'uz-UZ'},{c:'mn',n:'Монгол',e:'Mongolian',s:'mn-MN'},{c:'sq',n:'Shqip',e:'Albanian',s:'sq-AL'},{c:'mk',n:'Македонски',e:'Macedonian',s:'mk-MK'},
 {c:'bs',n:'Bosanski',e:'Bosnian',s:'bs-BA'},{c:'mt',n:'Malti',e:'Maltese',s:'mt-MT'},{c:'ga',n:'Gaeilge',e:'Irish',s:'ga-IE'},{c:'cy',n:'Cymraeg',e:'Welsh',s:'cy-GB'}
 ];
-const DICT_VER='3';
+const DICT_VER='4';
 const DICT={};
 DICT.en={
 newChat:'New chat',newChatTitle:'New chat',send:'Send',stop:'Stop',placeholder:'Type a message…',placeholderImg:'Describe the image you want…',
@@ -477,6 +488,11 @@ v_switched:'Cambiado al reconocimiento inteligente',transcribing:'Te entiendo…
 vengine:'Reconocimiento de voz',vengineAuto:'Automático',vengineBrowser:'Navegador (gratis)',vengineSmart:'Inteligente (Gemini)',download:'Descargar'
 });
 
+Object.assign(DICT.en,{searchWeb:'Web search',searchOn:'Web search is on',searchOff:'Web search is off',sources:'Sources',searchUnavailable:'Web search is unavailable right now, so I will answer from general knowledge.'});
+Object.assign(DICT.ar,{searchWeb:'بحث الإنترنت',searchOn:'البحث في الإنترنت مفعّل',searchOff:'البحث في الإنترنت متوقف',sources:'المصادر',searchUnavailable:'البحث في الإنترنت غير متاح الآن، سأجيب من معلوماتي العامة.'});
+Object.assign(DICT.fr,{searchWeb:'Recherche web',searchOn:'Recherche web activée',searchOff:'Recherche web désactivée',sources:'Sources',searchUnavailable:'La recherche web est indisponible pour le moment, je répondrai avec mes connaissances générales.'});
+Object.assign(DICT.es,{searchWeb:'Búsqueda web',searchOn:'Búsqueda web activada',searchOff:'Búsqueda web desactivada',sources:'Fuentes',searchUnavailable:'La búsqueda web no está disponible ahora, responderé con conocimiento general.'});
+
 /* ================= الإعدادات العامة ================= */
 const $=id=>document.getElementById(id);
 const PROXY_URL='https://moumen-ai.moumenlechekhab.workers.dev';
@@ -490,9 +506,11 @@ coder:' أنت الآن مبرمج خبير: أعطِ كوداً نظيفاً و
 translator:' أنت الآن مترجم محترف: ترجم النص بدقة وطبيعية، وإن لم تُحدَّد اللغة فترجم بين لغة المستخدم والإنجليزية.',
 writer:' أنت الآن كاتب مبدع: اكتب نصوصاً جميلة ومؤثرة بأسلوب راقٍ، وقدّم أكثر من اقتراح عند الحاجة.',
 friend:' أنت الآن صديق مرح وودود: تحدّث بأسلوب خفيف وإيجابي وشجّع المستخدم، دون أن تتخلى عن الدقة.'};
+const SEARCH_ADD=' لديك أداة بحث في الإنترنت: استعملها عند السؤال عن أخبار أو أحداث أو أسعار أو نتائج أو أي معلومة حديثة، وأجب بإيجاز مع ذكر التاريخ إن كان مهماً، ولا تخترع معلومات لم تجدها.';
+let searchWarned=false;
 const VOICE_ADD=' أنت الآن في محادثة صوتية مباشرة: ردّ بجمل قصيرة وطبيعية كما يتكلم الناس، من غير قوائم ولا عناوين ولا رموز ولا إيموجي ولا أكواد، وفي حدود ثلاث جمل غالباً إلا إذا طلب المستخدم التفصيل.';
 
-let cfg=Object.assign({key:'',model:'gemini-3.5-flash-lite',imageModel:'gemini-nano-banana-2.1',name:'',mode:'general',theme:'dark',ui:'',voice:'',rate:1,vengine:'auto'},S.get('cfg',{}));
+let cfg=Object.assign({key:'',model:'gemini-3.5-flash-lite',imageModel:'gemini-nano-banana-2.1',name:'',mode:'general',theme:'dark',ui:'',voice:'',rate:1,vengine:'auto',search:true},S.get('cfg',{}));
 if(['gemini-2.5-flash','gemini-2.0-flash',''].includes(cfg.model))cfg.model='gemini-3.5-flash-lite';
 if(['gemini-2.5-flash-image',''].includes(cfg.imageModel))cfg.imageModel='gemini-nano-banana-2.1';
 if(!MODE_KEYS.includes(cfg.mode))cfg.mode='general';
@@ -654,7 +672,7 @@ function renderMsgs(){
   }
   c.messages.forEach((m,i)=>{
     if(m.role==='user'){const b=addRow('user',esc(m.text).replace(/\n/g,'<br>'));if(m.imgs)showImgs(b,m.imgs)}
-    else{const b=addRow('bot',md(m.text));bindCopy(b);if(m.imgs)showImgs(b,m.imgs,'gen');if(m.remote)showRemote(b,m.remote);addActions(b,m.text,i===c.messages.length-1&&!m.imgs&&!m.remote)}
+    else{const b=addRow('bot',md(m.text));bindCopy(b);appendGrounding(b,m);if(m.imgs)showImgs(b,m.imgs,'gen');if(m.remote)showRemote(b,m.remote);addActions(b,m.text,i===c.messages.length-1&&!m.imgs&&!m.remote)}
   });
   toBottom();
 }
@@ -666,7 +684,7 @@ function friendly(status,msg){
   if(status===403||(status===400&&/API key/i.test(msg||'')))return t('err403');
   if(status===404)return t('err404');if(status>=500)return t('err5xx');return msg||t('errGeneric');
 }
-function persona(voice){return BASE+MODE_PROMPTS[cfg.mode]+(cfg.name?` اسم المستخدم «${cfg.name}»، ناده باسمه أحياناً بلطف.`:'')+` لغة واجهة المستخدم: ${L().e}.`+(voice?VOICE_ADD:'')}
+function persona(voice,search){return BASE+MODE_PROMPTS[cfg.mode]+(cfg.name?` اسم المستخدم «${cfg.name}»، ناده باسمه أحياناً بلطف.`:'')+` لغة واجهة المستخدم: ${L().e}.`+` التاريخ الحالي: ${new Date().toISOString().slice(0,10)}.`+(voice?VOICE_ADD:'')+(search?SEARCH_ADD:'')}
 async function buildContents(c){
   const out=[],n=c.messages.length;
   for(let i=0;i<n;i++){
@@ -678,11 +696,15 @@ async function buildContents(c){
 }
 async function streamChat(contents,signal,onText,opt={}){
   let res;
+  const wantSearch=!!opt.search;
   if(cfg.key){
-    res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:streamGenerateContent?alt=sse`,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':cfg.key},body:JSON.stringify({systemInstruction:{parts:[{text:persona(opt.voice)}]},contents})});
+    const call=useS=>fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:streamGenerateContent?alt=sse`,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':cfg.key},body:JSON.stringify({systemInstruction:{parts:[{text:persona(opt.voice,useS)}]},contents,...(useS?{tools:[{google_search:{}}]}:{})})});
+    res=await call(wantSearch);
+    if(!res.ok&&wantSearch&&[400,403,404,429].includes(res.status)){if(!searchWarned){searchWarned=true;toast(t('searchUnavailable'))}res=await call(false)}
   }else{
     const h={'Content-Type':'application/json'};if(auth)h.Authorization='Bearer '+auth.token;
-    res=await fetch(PROXY_URL+'/chat',{method:'POST',signal,headers:h,body:JSON.stringify({contents,mode:cfg.mode,name:cfg.name,voice:!!opt.voice,lang:L().e})});
+    res=await fetch(PROXY_URL+'/chat',{method:'POST',signal,headers:h,body:JSON.stringify({contents,mode:cfg.mode,name:cfg.name,voice:!!opt.voice,lang:L().e,search:wantSearch})});
+    const xs=res.headers.get('X-Search');if(xs&&!searchWarned){searchWarned=true;toast(t('searchUnavailable'))}
   }
   if(!res.ok){let m='';try{m=(await res.json()).error.message}catch{}if(res.status===401&&!cfg.key){if(auth){auth=null;S.set('auth',null);updAcct()}else{openAuth(true);throw Object.assign(new Error(t('loginRequired')),{status:401})}}throw Object.assign(new Error(friendly(res.status,m)),{status:res.status})}
   const rd=res.body.getReader(),dec=new TextDecoder();let buf='',full='';
@@ -692,7 +714,8 @@ async function streamChat(contents,signal,onText,opt={}){
     const lines=buf.split('\n');buf=lines.pop();
     for(const l of lines){
       if(!l.startsWith('data:'))continue;
-      try{const j=JSON.parse(l.slice(5));const p=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts;
+      try{const j=JSON.parse(l.slice(5));const cd=j.candidates&&j.candidates[0];const p=cd&&cd.content&&cd.content.parts;
+        if(cd&&cd.groundingMetadata&&opt.onMeta)opt.onMeta(cd.groundingMetadata);
         if(p){full+=p.map(x=>x.text||'').join('');onText(full)}}catch{}
     }
   }
@@ -701,8 +724,29 @@ async function streamChat(contents,signal,onText,opt={}){
 }
 function setBusy(v){busy=v;$('sendIc').innerHTML=`<use href="#i-${v?'stop':'send'}"/>`;$('send').title=v?t('stop'):t('send')}
 let raf=false;
-function paint(b,txt){if(raf)return;raf=true;requestAnimationFrame(()=>{raf=false;const nb=nearBottom();b.innerHTML=md(txt);if(nb)toBottom()})}
+function paint(b,txt){if(raf)return;raf=true;requestAnimationFrame(()=>{raf=false;if(b._done)return;const nb=nearBottom();b.innerHTML=md(txt);if(nb)toBottom()})}
 
+function groundingInfo(gm){
+  if(!gm)return null;
+  const seen=new Set(),sources=[];
+  for(const c of (gm.groundingChunks||[])){
+    const w=c&&c.web;if(!w||!w.uri||!/^https?:\/\//i.test(w.uri)||seen.has(w.uri))continue;
+    seen.add(w.uri);sources.push({t:String(w.title||w.uri).slice(0,60),u:w.uri});if(sources.length>=6)break;
+  }
+  const sugg=(gm.searchEntryPoint&&gm.searchEntryPoint.renderedContent)||'';
+  if(!sources.length&&!sugg)return null;
+  return{sources,sugg:String(sugg).slice(0,6000)};
+}
+function appendGrounding(b,m){
+  if(m.sources&&m.sources.length){
+    const d=document.createElement('div');d.className='srcs';d.innerHTML='<span>'+ic('globe','sm')+' '+esc(t('sources'))+'</span>';
+    m.sources.forEach(x=>{const a=document.createElement('a');a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.t;d.appendChild(a)});b.appendChild(d);
+  }
+  if(m.sugg){
+    const f=document.createElement('iframe');f.className='sugg';f.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');
+    f.srcdoc='<base target="_blank"><meta name="color-scheme" content="light dark">'+m.sugg;b.appendChild(f);
+  }
+}
 function resumeListening(){
   if(!V.on)return;
   const go=()=>{if(!V.on)return;if(busy||V.speaking){setTimeout(go,200);return}listen()};
@@ -711,20 +755,21 @@ function resumeListening(){
 async function respond(c,opts={}){
   setBusy(true);ctrl=new AbortController();
   const bub=addRow('bot','<span class="dots"><span></span><span></span><span></span></span>');
-  let full='';
+  let full='',meta=null;
   const sp=opts.voice?makeSpeaker(resumeListening,true):null;
   V.speaker=sp;
   if(opts.voice)setVState('thinking');
   try{
     const contents=await buildContents(c);
-    full=await streamChat(contents,ctrl.signal,tx=>{full=tx;paint(bub,tx);if(sp)sp.feed(tx)},{voice:opts.voice});
-    bub.innerHTML=md(full);bindCopy(bub);
-    c.messages.push({role:'model',text:full});addActions(bub,full,true);
+    full=await streamChat(contents,ctrl.signal,tx=>{full=tx;paint(bub,tx);if(sp)sp.feed(tx)},{voice:opts.voice,search:!!cfg.search,onMeta:m=>{meta=m}});
+    bub._done=true;bub.innerHTML=md(full);bindCopy(bub);
+    const msg={role:'model',text:full};const gi=groundingInfo(meta);if(gi){msg.sources=gi.sources;msg.sugg=gi.sugg}
+    c.messages.push(msg);appendGrounding(bub,msg);addActions(bub,full,true);
     if(sp)sp.finish();
   }catch(e){
     if(sp)sp.cancel();
     if(e.name==='AbortError'){
-      if(full){c.messages.push({role:'model',text:full});bub.innerHTML=md(full);bindCopy(bub);addActions(bub,full,true)}
+      if(full){bub._done=true;c.messages.push({role:'model',text:full});bub.innerHTML=md(full);bindCopy(bub);addActions(bub,full,true)}
       else bub._row.remove();
     }else{
       full='';const msg=String(e.message||e);
@@ -1225,6 +1270,7 @@ $('setSave').onclick=()=>{
 $('doLogin').onclick=()=>doAuth('login');$('doReg').onclick=()=>doAuth('register');$('authCancel').onclick=()=>{if(SRV.requireLogin&&!auth)return;try{sessionStorage.setItem('skipLogin','1')}catch{}$('authModal').classList.remove('open')};
 $('newChat').onclick=()=>{if(busy)return;const c=getChat();if(c&&!c.messages.length&&!c.inc){closeSide();$('inp').focus();return}if(!leaveInc())return;newChat(true)};
 $('incBtn').onclick=toggleIncognito;
+$('srchBtn').onclick=()=>{cfg.search=!cfg.search;S.set('cfg',cfg);$('srchBtn').classList.toggle('on',!!cfg.search);toast(t(cfg.search?'searchOn':'searchOff'))};
 $('send').onclick=send;
 $('menu').onclick=()=>{$('side').classList.toggle('open');$('scrim').classList.toggle('show',$('side').classList.contains('open'))};
 $('scrim').onclick=closeSide;
@@ -1247,7 +1293,7 @@ $('installBtn').onclick=async()=>{if(dp){dp.prompt();dp=null;$('installBtn').sty
 (function init(){
   D=DICT[cfg.ui]||DICT.en;
   if(!DICT[cfg.ui]){const c=S.get('tr_'+cfg.ui+'_'+DICT_VER,null);if(c){DICT[cfg.ui]=Object.assign({},DICT.en,c);D=DICT[cfg.ui]}}
-  applyTheme();startFresh();applyLang();
+  applyTheme();$('srchBtn').classList.toggle('on',!!cfg.search);startFresh();applyLang();
   if(!DICT[cfg.ui])setLang(cfg.ui);
   if(auth)pull();
   maybePromptLogin();
