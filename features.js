@@ -92,5 +92,16 @@ favBtn.onclick=()=>{closeSide();const m=modal('المفضلة');
     m.body.replaceChildren(...(f.length?f.map((t,i)=>el('div',{className:'flash'},[el('div',{},[
       el('div',{textContent:t,style:'white-space:pre-wrap;text-align:start'}),
       el('button',{textContent:'حذف',onclick:()=>{f.splice(i,1);S.set('favs',f);draw()}})])])):[el('p',{textContent:'لا توجد أجوبة محفوظة بعد.'})]))};draw()};
+/* فيديو التعريف */
+function intro(){
+  const v=el('video',{src:'intro.mp4',muted:true,autoplay:true,playsInline:true,controls:true,style:'max-width:100%;max-height:82vh;border-radius:16px'});
+  const btn=el('button',{type:'button',textContent:'تخطّي',style:'font:inherit;margin-top:12px;padding:10px 40px;border:0;border-radius:30px;background:#4c6ef5;color:#fff;cursor:pointer'});
+  const box=el('div',{className:'xm',style:'flex-direction:column;z-index:200;background:#060a16'},[v,btn]);
+  const done=()=>{S.set('introSeen',1);box.remove()};
+  btn.onclick=done;v.onended=()=>{btn.textContent='ابدأ الآن'};v.onerror=()=>box.remove();
+  document.body.append(box);
+}
+$('list').before(el('button',{className:'sbtn',textContent:'▶️ شرح الميزات',onclick:()=>{closeSide();intro()}}));
+if(!S.get('introSeen',0))intro();
 renderAll();
 })();
