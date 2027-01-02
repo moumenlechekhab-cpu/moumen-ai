@@ -92,6 +92,50 @@ favBtn.onclick=()=>{closeSide();const m=modal('المفضلة');
     m.body.replaceChildren(...(f.length?f.map((t,i)=>el('div',{className:'flash'},[el('div',{},[
       el('div',{textContent:t,style:'white-space:pre-wrap;text-align:start'}),
       el('button',{textContent:'حذف',onclick:()=>{f.splice(i,1);S.set('favs',f);draw()}})])])):[el('p',{textContent:'لا توجد أجوبة محفوظة بعد.'})]))};draw()};
+/* ماسح الأوراق إلى PDF */
+function makePdf(pages){
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+  const obj=(n,...body)=>{offs[n]=len;add(n+' 0 obj\n');body.forEach(add);add('\nendobj\n')};
+  add('%PDF-1.4\n');
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+  obj(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')}]>>`);
+  pages.forEach((p,i)=>{const n=3+i*3,W=595,H=+(595*p.h/p.w).toFixed(2),draw=`q ${W} 0 0 ${H} 0 0 cm /I Do Q`;
+    obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);
+    obj(n+1,`<</Length ${draw.length}>>\nstream\n${draw}\nendstream`);
+    obj(n+2,`<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.data.length}>>\nstream\n`,p.data,'\nendstream')});
+  const xref=len,count=3+pages.length*3;
+  add(`xref\n0 ${count}\n0000000000 65535 f \n`);
+  for(let i=1;i<count;i++)add(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+  add(`trailer\n<</Size ${count}/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+async function scanPage(file){
+  const img=await createImageBitmap(file,{imageOrientation:'from-image'});
+  const k=Math.min(1,1800/Math.max(img.width,img.height)),c=el('canvas',{width:Math.round(img.width*k),height:Math.round(img.height*k)}),g=c.getContext('2d');
+  g.drawImage(img,0,0,c.width,c.height);
+  const d=g.getImageData(0,0,c.width,c.height),a=d.data;
+  for(let i=0;i<a.length;i+=4){const v=(a[i]*.3+a[i+1]*.59+a[i+2]*.11-60)*1.6;a[i]=a[i+1]=a[i+2]=v}
+  g.putImageData(d,0,0);
+  const url=c.toDataURL('image/jpeg',.82),data=Uint8Array.from(atob(url.split(',')[1]),x=>x.charCodeAt(0));
+  return {data,w:c.width,h:c.height,url};
+}
+function scanner(){
+  const pages=[],m=modal('Scan إلى PDF');
+  const pick=el('input',{type:'file',accept:'image/*',hidden:true});pick.setAttribute('capture','environment');
+  const list=el('div'),shot=el('button',{textContent:'📷 صوّر ورقة',onclick:()=>pick.click()}),save=el('button',{textContent:'⬇️ حمّل PDF',hidden:true});
+  m.body.append(el('p',{textContent:'ضع الورقة على سطح داكن، في ضوء جيد، واملأ بها الشاشة.'}),pick,list,shot,save);
+  const draw=()=>{save.hidden=!pages.length;shot.textContent=pages.length?'📷 أضف صفحة':'📷 صوّر ورقة';
+    list.replaceChildren(...pages.map((p,i)=>el('div',{},[el('img',{src:p.url,style:'max-width:100%;border-radius:8px'}),
+      el('button',{textContent:'حذف الصفحة '+(i+1),onclick:()=>{pages.splice(i,1);draw()}})])))};
+  pick.onchange=async()=>{const f=pick.files[0];pick.value='';if(!f)return;
+    try{pages.push(await scanPage(f));draw()}catch(e){toast('تعذّرت قراءة الصورة')}};
+  save.onclick=()=>{const a=el('a',{href:URL.createObjectURL(makePdf(pages)),download:'scan-'+Date.now()+'.pdf'});
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+  pick.click();
+}
+chip('📄 Scan PDF',scanner);
+
 /* فيديو التعريف */
 function intro(){
   const v=el('video',{src:'intro.mp4',muted:true,autoplay:true,playsInline:true,controls:true,style:'max-width:100%;max-height:82vh;border-radius:16px'});
